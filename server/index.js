@@ -27,9 +27,9 @@ app.get('/', (req, res) => {
     res.send('Smart Code Search API Running');
 });
 
-// Import Routes (to be created)
-// const apiRoutes = require('./routes/api');
-// app.use('/api', apiRoutes);
+// Import Routes
+const apiRoutes = require('./routes/api');
+app.use('/api', apiRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
