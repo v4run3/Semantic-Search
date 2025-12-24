@@ -32,7 +32,7 @@ function App() {
           <div className="flex items-center gap-2 font-bold text-xl tracking-tight">
             <Box className="text-blue-500" />
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300">
-              Antigravity Search
+              Code Search
             </span>
           </div>
           <div className="flex gap-4">

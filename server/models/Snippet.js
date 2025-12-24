@@ -27,6 +27,8 @@ const SnippetSchema = new mongoose.Schema({
 });
 
 // Create index for faster standard queries (optional)
-SnippetSchema.index({ title: 'text' });
+// We disable language_override because our 'language' field contains programming languages (e.g. 'python'),
+// which MongoDB attempts to use for natural language stemming, causing errors.
+SnippetSchema.index({ title: 'text' }, { language_override: 'dummy_field' });
 
 module.exports = mongoose.model('Snippet', SnippetSchema);

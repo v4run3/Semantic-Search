@@ -13,8 +13,12 @@ const UploadForm = ({ onUploadSuccess }) => {
       await axios.post('http://localhost:5000/api/upload', formData);
       setStatus('success');
       setFormData({ title: '', language: 'javascript', code: '' });
-      if (onUploadSuccess) onUploadSuccess();
-      setTimeout(() => setStatus('idle'), 3000);
+      
+      // Delay navigation so user sees the success message
+      setTimeout(() => {
+        if (onUploadSuccess) onUploadSuccess();
+        setStatus('idle');
+      }, 2000);
     } catch (err) {
       console.error(err);
       setStatus('error');
