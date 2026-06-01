@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS snippets;
+
+CREATE TABLE IF NOT EXISTS snippets (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  language TEXT NOT NULL,
+  code TEXT NOT NULL,
+  embedding TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

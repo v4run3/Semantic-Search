@@ -1,10 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { dracula } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { Code, Copy } from 'lucide-react';
+import { Code, Copy, Check } from 'lucide-react';
 
 const ResultCard = ({ result }) => {
+  const [copied, setCopied] = useState(false);
   const scorePercent = Math.round(result.score * 100);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(result.code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy code: ', err);
+    }
+  };
   
   return (
     <div className="glass-panel p-4 rounded-xl mb-4 hover:border-blue-500/50 transition-colors">
@@ -23,6 +34,15 @@ const ResultCard = ({ result }) => {
       </div>
 
       <div className="relative group">
+        <button 
+          onClick={handleCopy}
+          className="absolute top-2 right-2 p-1.5 rounded-md bg-slate-900/80 hover:bg-slate-900 border border-white/10 text-slate-400 hover:text-white md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200 z-10 flex items-center gap-1 text-xs shadow-md"
+          title="Copy to clipboard"
+        >
+          {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
+          <span>{copied ? 'Copied!' : 'Copy'}</span>
+        </button>
+
         <SyntaxHighlighter 
           language={result.language} 
           style={dracula}

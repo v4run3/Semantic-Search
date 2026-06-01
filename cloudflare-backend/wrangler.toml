@@ -1,0 +1,15 @@
+name = "semantic-search-backend"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "snippets_db"
+database_id = "local-snippets-db"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "snippets_index"

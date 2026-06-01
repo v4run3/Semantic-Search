@@ -9,8 +9,9 @@ const UploadForm = ({ onUploadSuccess }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('uploading');
+    const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8787/api';
     try {
-      await axios.post('http://localhost:5000/api/upload', formData);
+      await axios.post(`${API_BASE_URL}/upload`, formData);
       setStatus('success');
       setFormData({ title: '', language: 'javascript', code: '' });
       

@@ -9,16 +9,20 @@ function App() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [view, setView] = useState('search'); // 'search' or 'upload'
+  const [error, setError] = useState(null);
+
+  const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8787/api';
 
   const handleSearch = async (query) => {
     setLoading(true);
+    setError(null);
     try {
-      // Assuming Backend runs on port 5000
-      const res = await axios.post('http://localhost:5000/api/search', { query });
+      const res = await axios.post(`${API_BASE_URL}/search`, { query });
       setResults(res.data);
     } catch (err) {
       console.error(err);
-      alert('Search failed. Is the backend running?');
+      setError(`Failed to connect to the search endpoint. Please verify your Cloudflare Worker is running locally at ${API_BASE_URL}`);
+      setResults([]);
     } finally {
       setLoading(false);
     }
@@ -37,13 +41,13 @@ function App() {
           </div>
           <div className="flex gap-4">
             <button 
-              onClick={() => setView('search')}
+              onClick={() => { setView('search'); setError(null); }}
               className={`px-4 py-2 rounded-lg transition-all ${view === 'search' ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'}`}
             >
               Search
             </button>
             <button 
-              onClick={() => setView('upload')}
+              onClick={() => { setView('upload'); setError(null); }}
               className={`px-4 py-2 rounded-lg transition-all ${view === 'upload' ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'}`}
             >
               Upload
@@ -76,6 +80,16 @@ function App() {
 
             <SearchBar onSearch={handleSearch} />
 
+            {error && (
+              <div className="glass-panel border-red-500/30 p-4 rounded-xl mb-6 text-red-300 flex items-center gap-3">
+                <span className="text-xl">⚠️</span>
+                <div>
+                  <h4 className="font-semibold text-white">Connection Error</h4>
+                  <p className="text-sm text-slate-400">{error}</p>
+                </div>
+              </div>
+            )}
+
             {loading && (
               <div className="flex justify-center my-12">
                 <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
@@ -83,11 +97,11 @@ function App() {
             )}
 
             <div className="space-y-4">
-              {results.map((result) => (
+              {!loading && results.map((result) => (
                 <ResultCard key={result._id} result={result} />
               ))}
               
-              {!loading && results.length === 0 && (
+              {!loading && !error && results.length === 0 && (
                 <div className="text-center text-slate-500 py-12">
                   No results found. Try a different query or upload some code.
                 </div>
